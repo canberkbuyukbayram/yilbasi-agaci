@@ -1,0 +1,115 @@
+# Yılbaşı Ağacı 🎄
+
+Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaşların ağacına hediye kutusu bırakıp süs asabilir, sen de onların ağacına bırakabilirsin. Mac ve Windows için.
+
+**[Son sürümü indir](https://github.com/canberkbuyukbayram/yilbasi-agaci/releases/latest)**
+
+> Windows sürümü henüz gerçek bir bilgisayarda test edilmedi. Sorun yaşarsan [buradan bildirebilirsin](https://github.com/canberkbuyukbayram/yilbasi-agaci/issues).
+
+## Özellikler
+
+- **Hediye kutusu:** Notunu yaz, kutunun rengini seç, arkadaşının ağacının altına bırak. İstersen kutu yılbaşına kadar kilitli kalır.
+- **Süs:** Arkadaşının ağacında bir yer seç; top, çan, fiyonk, baston, kurabiye, kalp, yıldız ya da kar tanesi as.
+- **Bildirim:** Hediye gelince ekranın sağ üstünde çan sesiyle haber verir. Ses kapatılabilir.
+- **Kendi ağacın:** Süsleri, ağacın rengini, tepesini, şeridini, ışık rengini ve parıltısını değiştir.
+- **Kar:** Ekrana kar yağar. Pencerelerin arkasında ya da önünde yağabilir, kapatılabilir.
+- **Telefondan hediye:** Uygulaması olmayanlar bir web sayfasından not bırakabilir.
+
+## Kurulum
+
+[Releases](https://github.com/canberkbuyukbayram/yilbasi-agaci/releases/latest) sayfasından bilgisayarına uygun dosyayı indir:
+
+| Bilgisayar | Dosya |
+| --- | --- |
+| Apple işlemcili Mac (M1 ve sonrası) | `Yilbasi-Agaci-Mac-Apple.zip` |
+| Intel işlemcili Mac | `Yilbasi-Agaci-Mac-Intel.zip` |
+| Windows (64 bit) | `Yilbasi-Agaci-Windows.zip` |
+
+Mac'inin işlemcisini **Apple menüsü > Bu Mac Hakkında** bölümünde görebilirsin.
+
+Uygulama ücretli bir geliştirici sertifikasıyla imzalanmadığı için ilk açılışta uyarı çıkar. Uyarıyı yalnızca dosyayı bu sayfadan indirdiysen geç.
+
+### Mac
+
+macOS 13 veya üstü gerekir.
+
+1. Zip'i aç, **Yilbasi Agaci** uygulamasını **Uygulamalar** klasörüne taşı.
+2. Uygulamayı çift tıkla. Uyarı çıkınca pencereyi kapat; **Çöp Sepeti'ne Taşı** seçeneğini seçme.
+3. **Sistem Ayarları > Gizlilik ve Güvenlik** bölümünü aç, aşağı in ve **Yine de Aç** düğmesine bas.
+4. Mac parolanı girip onayla.
+
+macOS 13 ve 14'te daha kısa bir yol var: uygulamaya sağ tıkla, **Aç**'ı seç, çıkan pencerede yine **Aç**'a bas.
+
+Bunu bir kez yapman yeterli. Uygulama Dock'ta görünmez; menüsü ekranın üstündeki 🎄 simgesindedir.
+
+### Windows
+
+1. Zip'e sağ tıkla, **Tümünü ayıkla**'yı seç. Uygulamayı zip'in içinden çalıştırma.
+2. Çıkan klasördeki `Yilbasi Agaci.exe` dosyasını aç. Klasördeki diğer dosyaları silme.
+3. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi**'ye, sonra **Yine de çalıştır**'a bas.
+
+Menü, saatin yanındaki ağaç simgesine sağ tıklayınca açılır. Simgeyi görmüyorsan yukarı oka bas.
+
+## Kullanım
+
+- Ağacı taşımak için sürükle, boyutunu değiştirmek için üzerinde kaydır.
+- Işık modunu değiştirmek için ağaca tıkla.
+- Hediyeyi açmak için kutuya, kimin astığını görmek için süse tıkla.
+- Geri kalan her şey 🎄 menüsünde.
+
+### Arkadaş ekleme
+
+Her ağacın `AGAC-` ile başlayan bir kodu vardır.
+
+1. **Ağacım** sekmesinde ismini yaz, **Kodu kopyala**'ya bas ve kodu arkadaşına özelden gönder.
+2. Arkadaşından da kendi kodunu iste.
+3. **Hediye bırak** sekmesinde **+ Arkadaş ekle**'ye bas, arkadaşının ismini ve kodunu gir.
+
+Kod tek yönlüdür: arkadaşının kodunu eklemen senin ona hediye bırakmanı sağlar. Onun da sana bırakabilmesi için senin kodunu eklemesi gerekir.
+
+### Telefondan hediye bırakma
+
+Uygulaması olmayan biri sana şöyle hediye bırakabilir:
+
+1. Sen **Ağacım** sekmesinde **Daveti kopyala**'ya basıp mesajı arkadaşına gönderirsin.
+2. Arkadaşın mesajdaki sayfayı açar.
+3. Mesaj kutusuna `İsim: not` biçiminde yazıp gönderir. Örneğin: `Ayşe: Mutlu yıllar!`
+
+Telefondan yalnızca hediye kutusu bırakılabilir, süs asılamaz.
+
+## Gizlilik
+
+Hediyeler herkese açık bir mesaj servisi olan [ntfy.sh](https://ntfy.sh) üzerinden gider. Bilmen gerekenler:
+
+- **Mesajlar sunucuda varsayılan olarak 12 saat saklanır.** Bilgisayarın bundan uzun süre kapalı ya da çevrimdışı kalırsa arada gelen hediyeler sana ulaşmayabilir.
+- **Uygulamadan gönderilenler şifrelidir** (AES-256-GCM). **Telefondan yazılanlar şifresizdir**; sunucu ve sayfa bağlantısını bilen herkes okuyabilir.
+- **Ağaç kodunu bilen herkes ağacına hediye bırakabilir ve gelen notları okuyabilir.** Kodunu yalnızca güvendiğin kişilere gönder, herkese açık bir yerde paylaşma.
+- Gönderen ismi doğrulanmaz. Kodunu ya da telefon bağlantını bilen biri istediği ismi yazabilir.
+
+Şifre, özel bilgi ya da başkasının görmesini istemediğin bir şey yazma.
+
+## Kaynaktan çalıştırma
+
+[Node.js](https://nodejs.org) 22 veya üstü gerekir.
+
+```bash
+git clone https://github.com/canberkbuyukbayram/yilbasi-agaci.git
+cd yilbasi-agaci
+npx electron@45.8.2 src
+```
+
+| Dosya | İçerik |
+| --- | --- |
+| `src/main.js` | Pencereler, menü, bildirimler, kayıt |
+| `src/hediye.js` | Ağaç kodu, şifreleme, ntfy.sh bağlantısı |
+| `src/agac.js` | Ağacın ve süslerin çizimi |
+| `src/panel.html` | Hediye bırakma, gelenler, süsleme ve ayarlar |
+| `src/kart.html`, `src/bildirim.html`, `src/kar.html` | Hediye kartı, bildirim, kar |
+
+## Paketleme
+
+```bash
+./paketle.sh
+```
+
+Mac'te çalıştır. Betik `cikti/` klasörünü silip baştan oluşturur ve üç zip'i oraya koyar: Mac (Apple), Mac (Intel) ve Windows. İlk çalıştırmada Electron indirildiği için internet gerekir.

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;user-select:none}
+#k{position:absolute;left:18px;right:14px;top:10px;height:84px;border-radius:16px;background:linear-gradient(100deg,#1d3459,#152440);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px 0 12px;box-sizing:border-box;box-shadow:0 6px 18px rgba(5,12,28,.45);cursor:pointer;transform:translateX(120%);animation:gir .55s cubic-bezier(.2,1.25,.4,1) forwards}
+#k.cik{animation:cik .3s ease-in forwards}
+@keyframes gir{to{transform:none}}@keyframes cik{from{transform:none}to{transform:translateX(120%)}}
+canvas{width:60px;height:60px;flex:none;animation:s 1s .6s 2}@keyframes s{0%,100%{transform:none}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+b{display:block;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+span{display:block;font-size:12.5px;color:#c3d1e8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}div>div{min-width:0}
+@media(prefers-reduced-motion:reduce){#k{animation-duration:.01s}canvas{animation:none}}
+</style></head><body><div id="k" role="status"><canvas width="120" height="120"></canvas><div><b></b><span></span></div></div><canvas id="t" style="display:none"></canvas><script src="agac.js"></script><script>
+const v=JSON.parse(new URLSearchParams(location.search).get('v')),k=document.getElementById('k'),A=makeTree(document.getElementById('t'),{onizleme:1});
+k.querySelector('b').textContent=v.baslik;k.querySelector('span').textContent=v.alt;
+const g=k.querySelector('canvas').getContext('2d');if(v.tur=='sus')A.orn(g,{k:v.k,c:v.c,x:60,y:63,r:32});else{g.scale(3.4,3.4);A.gift(g,5,11,25,20,A.KUTU[v.c]||A.KUTU[0],v.c==1?'#d23440':'#fff3d0')}
+const cik=()=>{k.className='cik';setTimeout(()=>close(),300)};setTimeout(cik,7500);
+k.onclick=()=>{if(v.id)api.iste('kart',v.id);else api.iste('panel',v.sekme);cik()};
+if(v.ses){const a=new AudioContext();[1318.5,1568,2093].forEach((f,i)=>{const o=a.createOscillator(),q=a.createGain(),t=a.currentTime+.25+i*.13;o.frequency.value=f;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(.07,t+.01);q.gain.exponentialRampToValueAtTime(.0004,t+.9);o.connect(q).connect(a.destination);o.start(t);o.stop(t+1)})}
+</script></body></html>

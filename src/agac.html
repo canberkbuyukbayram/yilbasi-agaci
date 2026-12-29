@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="c"></canvas><script src="agac.js"></script><script>
+const c=document.getElementById('c');let A;
+function uygula(v){A.yukle(v.dekor||{});A.modAyar(v.mod);A.gelenler(v.gelen.filter(g=>g.tur=='sus').slice(-40));A.hediyeler(v.gelen.filter(g=>g.tur=='kutu'&&!g.acildi).reverse())}
+api.iste('durum').then(({sonuc:v})=>{A=makeTree(c,{st:v.dekor,mod:v.mod});uygula(v);api.dinle('durum',uygula)});
+let b=null;
+c.onpointerdown=e=>{if(e.button)return;b={x:e.screenX,y:e.screenY,m:false};c.setPointerCapture(e.pointerId);api.iste('tut')};
+c.onpointermove=e=>{if(b){if(Math.hypot(e.screenX-b.x,e.screenY-b.y)>4)b.m=true;if(b.m)api.iste('tasi');return}
+ const h=A&&A.bul(...A.pos(e));c.style.cursor=h?'pointer':'default';A&&A.etiket(h&&{x:h.x,y:h.y,yazi:h.tur=='sus'?h.o.kim+' astı':h.o.kim+(h.o.kilit?' bıraktı, yılbaşında açılacak':' bıraktı')})};
+c.onpointerleave=()=>A&&A.etiket(null);
+c.onpointerup=e=>{if(!b)return;const m=b.m;b=null;api.iste('birak');if(m)return;const h=A.bul(...A.pos(e));if(h)api.iste('kart',h.o.id);else api.iste('mod',A.mod())};
+c.addEventListener('wheel',e=>{e.preventDefault();api.iste('boyut',Math.max(-.12,Math.min(.12,-e.deltaY*(e.ctrlKey?.01:.0025))))},{passive:false});
+</script></body></html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Yılbaşı Ağacı</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}html{color-scheme:dark}
+body{display:flex;flex-direction:column;font:14px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif;color:#eef3fb;background:#14223a;user-select:none}
+nav{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid #2a3f63;flex:none}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 14px 10px;color:#b9c8e0;font-weight:600}nav button:hover{background:none;color:#fff}
+nav button[aria-selected=true]{color:#fff;border-color:#ffd56b}
+main{flex:1;min-height:0}section{height:100%;display:none}section.on{display:grid;grid-template-columns:1fr 360px}section.tek.on{display:block;overflow-y:auto;padding:22px 26px 30px}
+section>canvas{display:block;width:100%;height:100%;min-height:0;min-width:0;background:radial-gradient(circle at 50% 45%,#36578a,#1b2f4f 75%)}
+.yan{overflow-y:auto;padding:16px 20px 22px;min-height:0}
+h2{font-size:13px;font-weight:600;margin:17px 0 7px;color:#b9c8e0}.yan>h2:first-child{margin-top:0}.tek h2{font-size:16px;color:#fff;margin:26px 0 8px}.tek h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;color:inherit;background:#223556;border:1.5px solid transparent;border-radius:8px;padding:6px 11px;cursor:pointer}
+button:hover{background:#2b426a}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ffd56b;outline-offset:1px}
+button[aria-pressed=true]{border-color:#ffd56b;background:#30486f}button:disabled{opacity:.4;cursor:default}
+button.ana{background:#ffd56b;color:#2a1e05;font-weight:700;padding:10px 18px}button.ana:hover{background:#ffe08f}
+.sus{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}.sus button{padding:5px 2px 6px;font-size:12px}.sus canvas{display:block;width:40px;height:40px;margin:0 auto 2px}
+.sw{width:28px;height:28px;padding:0;border-radius:50%}.sw[aria-pressed=true]{border:3px solid #fff}
+#msg{margin:8px 0 0;color:#b9c8e0;min-height:40px;font-size:13px}
+input,textarea{font:inherit;color:#fff;background:#0e1a2e;border:1px solid #3a527d;border-radius:8px;padding:8px 10px;width:100%;user-select:text}textarea{height:92px;resize:none;display:block}::placeholder{color:#8ea1c0}
+.ac{color:#b9c8e0;margin:4px 0 10px;max-width:62ch}.sonuc{min-height:22px;margin:10px 0 0}.hata{color:#ffb3a8}.iyi{color:#a9ecb6}
+label.k{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}label.k input{width:17px;height:17px;accent-color:#ffd56b}
+.kod{display:flex;gap:8px;max-width:600px}.kod input{font-family:ui-monospace,Consolas,monospace}.kod button{flex:none}
+#liste{display:flex;flex-direction:column;gap:8px;max-width:720px}.g{display:flex;gap:14px;align-items:center;background:#1c2d4b;border-radius:12px;padding:10px 14px}.g canvas{width:44px;height:44px;flex:none}.g div{flex:1;min-width:0}.g b,.g span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g span{color:#b9c8e0;font-size:13px}.g button{flex:none}
+.ekle{display:none;background:#1c2d4b;border-radius:10px;padding:12px;margin-top:8px}.ekle.on{display:grid;gap:8px}
+</style></head><body>
+<nav role="tablist"><button data-s="gonder">Hediye bırak</button><button data-s="gelen">Gelenler</button><button data-s="susle">Süsle</button><button data-s="agacim">Ağacım</button></nav>
+<main>
+<section id="gonder"><canvas id="on"></canvas><div class="yan">
+ <h2>Kime</h2><div class="row" id="kime"></div>
+ <form class="ekle" id="ekle"><input id="aIsim" maxlength="30" placeholder="Arkadaşının ismi" aria-label="Arkadaşının ismi"><input id="aKod" placeholder="Ağaç kodu (AGAC-…)" aria-label="Ağaç kodu"><button class="ana">Arkadaşı kaydet</button><p class="sonuc" id="aS" style="margin:0"></p></form>
+ <h2>Ne bırakıyorsun</h2><div class="row" id="tur"><button data-t="kutu">Hediye kutusu</button><button data-t="sus">Ağacına süs</button></div>
+ <div id="susSec"><h2>Süs seç, ağaçta yerine tıkla</h2><div class="sus" id="gSus"></div></div>
+ <h2>Renk</h2><div class="row" id="gRenk"></div>
+ <h2><label for="not">Notun</label></h2><textarea id="not" maxlength="280" placeholder="Mutlu yıllar! Yeni yılda…"></textarea>
+ <label class="k" id="yb"><input type="checkbox" id="kilit"> Yılbaşında açılsın</label>
+ <h2><label for="isim1">Senin ismin</label></h2><input id="isim1" class="isim" maxlength="30" placeholder="Arkadaşın bu ismi görecek">
+ <p style="margin:16px 0 0"><button class="ana" id="yolla">Hediyeyi bırak</button></p><p class="sonuc" id="gS" role="status"></p>
+</div></section>
+<section id="gelen" class="tek"><h2>Gelen hediyeler</h2><p class="ac" id="bos"></p><div id="liste"></div></section>
+<section id="susle"><canvas id="ed"></canvas><div class="yan" id="panel"></div></section>
+<section id="agacim" class="tek">
+ <h2>İsmin</h2><p class="ac">Hediye bıraktığında arkadaşın bu ismi görür.</p><div class="kod"><input class="isim" maxlength="30" placeholder="İsmin" aria-label="İsmin"></div>
+ <h2>Ağaç kodun</h2><p class="ac">Uygulaması olan arkadaşlarına gönder, sana hediye bırakabilsinler. Kodu bilen herkes ağacına hediye bırakabilir ve teknik olarak sana gelen notları okuyabilir. Bu yüzden herkese açık bir yerde paylaşma.</p>
+ <div class="kod"><input id="kod" readonly aria-label="Ağaç kodun"><button id="kKod">Kodu kopyala</button></div>
+ <h2>Telefondan hediye</h2><p class="ac">Uygulaması olmayanlar bu sayfayı açıp <b>İsim: not</b> şeklinde yazarak hediye bırakabilir. Telefondan yazılan notlar şifrelenmez.</p>
+ <div class="kod"><input id="tel" readonly aria-label="Telefon bağlantın"><button id="kTel">Daveti kopyala</button></div>
+ <h2>Bağlantı</h2><p class="ac" id="bag"></p><button id="dene">Kendime deneme hediyesi gönder</button><p class="sonuc" id="dS" role="status"></p>
+ <h2>Ayarlar</h2><label class="k"><input type="checkbox" data-a="ses"> Bildirimde çan sesi çalsın</label><label class="k"><input type="checkbox" data-a="acilista"> Bilgisayar açılınca ağaç da gelsin</label><label class="k"><input type="checkbox" data-a="kar"> Kar yağsın</label><label class="k"><input type="checkbox" data-a="karOnde"> Kar pencerelerin önünde yağsın</label>
+</section>
+</main><script src="agac.js"></script><script>
+const $=i=>document.getElementById(i),el=(t,o)=>Object.assign(document.createElement(t),o);
+let D,ED,ON,secili=null,h={tur:'kutu',c:0,k:'top',x:175,y:215,r:10};
+const iste=async(a,v)=>{const r=await api.iste(a,v);if(r.hata)throw new Error(r.hata);return r.sonuc};
+const soyle=(e,t,iyi)=>{e.textContent=t;e.className='sonuc '+(iyi?'iyi':'hata')};
+function sekme(s){if(!$(s))s='gonder';for(const x of document.querySelectorAll('section'))x.classList.toggle('on',x.id==s);for(const b of document.querySelectorAll('nav button')){b.setAttribute('role','tab');b.setAttribute('aria-selected',b.dataset.s==s)}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>sekme(b.dataset.s));
+function resim(o){const c=el('canvas',{width:88,height:88}),g=c.getContext('2d');if(o.tur=='sus')ON.orn(g,{k:o.k,c:o.c,x:44,y:47,r:24});else{g.scale(2.5,2.5);ON.gift(g,5,11,25,20,ON.KUTU[o.c]||ON.KUTU[0],o.c==1?'#d23440':'#fff3d0')}return c}
+function gonderCiz(){
+ const k=$('kime');k.replaceChildren();for(const a of D.arkadas){const b=el('button',{textContent:a.isim,onclick:()=>{secili=a.kod;gonderCiz()}});b.setAttribute('aria-pressed',a.kod==secili);k.append(b)}
+ k.append(el('button',{textContent:'+ Arkadaş ekle',onclick:()=>{$('ekle').classList.toggle('on');$('aIsim').focus()}}));
+ if(secili)k.append(el('button',{textContent:'Seçiliyi sil',onclick:async()=>{await iste('arkadasSil',secili);secili=null;gonderCiz()}}));
+ document.querySelectorAll('#tur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==h.tur));
+ $('susSec').style.display=h.tur=='sus'?'':'none';$('yb').style.display=h.tur=='kutu'?'':'none';$('yolla').textContent=h.tur=='sus'?'Süsü as':'Hediyeyi bırak';
+ const s=$('gSus');s.replaceChildren();for(const t in ON.KINDS){const b=el('button',{onclick:()=>{h.k=t;gonderCiz()}});b.append(resim({tur:'sus',k:t,c:h.c}),ON.KINDS[t]);b.setAttribute('aria-pressed',h.k==t);s.append(b)}
+ const r=$('gRenk');r.replaceChildren();(h.tur=='sus'?ON.BC:ON.KUTU).forEach((q,i)=>{const b=el('button',{className:'sw',onclick:()=>{h.c=i;gonderCiz()}});b.style.background=q;b.setAttribute('aria-label','Renk '+(i+1));b.setAttribute('aria-pressed',h.c==i);r.append(b)});
+ ON.yukle({items:h.tur=='sus'?[{k:h.k,c:h.c,x:h.x,y:h.y,r:h.r}]:[]});ON.hediyeler(h.tur=='kutu'?[{c:h.c,kilit:$('kilit').checked}]:[]);
+}
+document.querySelectorAll('#tur button').forEach(b=>b.onclick=()=>{h.tur=b.dataset.t;h.c=0;gonderCiz()});$('kilit').onchange=gonderCiz;
+$('ekle').onsubmit=async e=>{e.preventDefault();try{const kod=$('aKod').value;await iste('arkadasEkle',{isim:$('aIsim').value,kod});secili=D.arkadas[D.arkadas.length-1].kod;$('ekle').reset();$('ekle').classList.remove('on');$('aS').textContent='';gonderCiz()}catch(x){soyle($('aS'),x.message)}};
+$('yolla').onclick=async()=>{const s=$('gS');if(!secili)return soyle(s,D.arkadas.length?'Önce kime bıraktığını seç.':'Önce bir arkadaşını ekle.');
+ $('yolla').disabled=true;soyle(s,'Bırakılıyor…',1);
+ try{await iste('isim',$('isim1').value);await iste('gonder',{kod:secili,hediye:{tur:h.tur,c:h.c,not:$('not').value,...(h.tur=='sus'?{k:h.k,x:h.x,y:h.y,r:h.r}:{yilbasi:$('kilit').checked})}});
+  const a=D.arkadas.find(a=>a.kod==secili);soyle(s,(h.tur=='sus'?'Süsün asıldı: ':'Hediyen yola çıktı: ')+(a?a.isim:''),1);$('not').value=''}catch(x){soyle(s,x.message)}
+ $('yolla').disabled=false};
+function gelenCiz(){const l=$('liste');l.replaceChildren();$('bos').textContent=D.gelen.length?'':'Henüz hediye yok. Ağaç kodunu arkadaşlarına gönder, bıraktıkları burada görünsün.';
+ for(const g of [...D.gelen].reverse()){const s=el('div',{className:'g'}),i=el('div');i.append(el('b',{textContent:g.kim+(g.tur=='sus'?' süs astı':' hediye bıraktı')}),el('span',{textContent:g.kilit?'Yılbaşında açılacak':g.tur=='kutu'&&!g.acildi?'Henüz açmadın':g.not||new Date(g.zaman).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}));
+  s.append(resim(g),i,el('button',{textContent:g.tur=='kutu'&&!g.acildi&&!g.kilit?'Aç':'Göster',onclick:()=>iste('kart',g.id)}),el('button',{textContent:'Kaldır',onclick:()=>iste('kaldir',g.id)}));l.append(s)}}
+function agacimCiz(){$('kod').value=D.kod;$('tel').value=D.telefon;$('bag').textContent=D.bagli?'Bağlı. Hediyeler anında gelir.':'Şu an bağlı değil, yeniden deneniyor.';document.querySelectorAll('[data-a]').forEach(i=>i.checked=D[i.dataset.a]);document.querySelectorAll('.isim').forEach(i=>{if(document.activeElement!=i)i.value=D.isim})}
+document.querySelectorAll('.isim').forEach(i=>i.onchange=()=>iste('isim',i.value));document.querySelectorAll('[data-a]').forEach(i=>i.onchange=()=>iste('ayar',[i.dataset.a,i.checked]));
+const kopya=(b,f)=>{const t=b.textContent;b.onclick=async()=>{await iste('kopyala',f());b.textContent='Kopyalandı';setTimeout(()=>b.textContent=t,1500)}};
+kopya($('kKod'),()=>D.kod);kopya($('kTel'),()=>`Yılbaşı ağacıma hediye bırak 🎄 ${D.telefon} sayfasını aç, mesaj kutusuna "İsmin: notun" yazıp gönder.`);
+$('dene').onclick=async()=>{try{await iste('deneme');soyle($('dS'),'Gönderildi, birazdan sağ üstten bildirim gelecek.',1)}catch(x){soyle($('dS'),x.message)}};
+api.dinle('sekme',sekme);api.dinle('durum',v=>{const o=JSON.stringify(D.arkadas);D=v;gelenCiz();agacimCiz();if(o!=JSON.stringify(D.arkadas))gonderCiz()});
+iste('durum').then(v=>{D=v;
+ ON=makeTree($('on'),{onizleme:1,st:{items:[]}});ED=makeTree($('ed'),{panel:$('panel'),st:v.dekor,kaydet:s=>iste('dekor',s)});
+ $('on').onpointerdown=e=>{if(h.tur!='sus')return;const[x,y]=ON.pos(e);if(ON.okPos(x,y)){h.x=x;h.y=y;gonderCiz()}};
+ if(D.arkadas.length)secili=D.arkadas[0].kod;gonderCiz();gelenCiz();agacimCiz();sekme(new URLSearchParams(location.search).get('sekme'))});
+</script></body></html>
