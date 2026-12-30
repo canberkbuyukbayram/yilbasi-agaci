@@ -10,11 +10,11 @@ Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaş
 
 ## Özellikler
 
-<img src="gorseller/ekran/masaustu.jpg" alt="Masaüstünün sağ altında ışıklı yılbaşı ağacı, yağan kar ve sağ üstte “Elif sana hediye bıraktı!” bildirimi" width="800">
+<img src="gorseller/ekran/masaustu.jpg" alt="Masaüstünün sağ altında etrafında tren dönen ışıklı yılbaşı ağacı, üstünde kızağından paraşütle hediye bırakan Noel Baba ve sağ üstte “Elif sana hediye bıraktı!” bildirimi" width="800">
 
 - **Hediye kutusu:** Notunu yaz, kutunun rengini seç, arkadaşının ağacının altına bırak. İstersen kutu yılbaşına kadar kilitli kalır.
 
-  <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: arkadaş, kutu rengi, not ve kardan adam fotoğrafı seçilmiş, “Yılbaşında açılsın” işaretli" width="600">
+  <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: solda Elif’in ağacı, sağda arkadaş, kutu rengi, not ve kardan adam fotoğrafı seçilmiş, “Yılbaşında açılsın” işaretli" width="600">
 
 - **Fotoğraf:** Kutunun içine bir fotoğraf koy, açılınca polaroid gibi çıksın.
 - **Düzenleme ve geri alma:** Bıraktığın hediyeyi **Gönderdiklerim** sekmesinden değiştir ya da geri al.
@@ -29,7 +29,7 @@ Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaş
 - **Arkadaşının ağacı:** Hediye ya da süs bırakırken arkadaşının ağacını görürsün, süsü boş bir yere asarsın.
 - **Kendi ağacın:** Süsleri, ağacın ve şeridin rengini (simli renkler dahil), tepesini, ışık rengini ve parıltısını değiştir.
 
-  <img src="gorseller/ekran/susle.jpg" alt="Süsle sekmesi: simli zümrüt ağaç ve altın şerit, yanda süs çeşitleri, süs boyutu ve ağaç renkleri" width="600">
+  <img src="gorseller/ekran/susle.jpg" alt="Süsle sekmesi: simli zümrüt ağaç ve altın şerit, yanda süs çeşitleri, süs dokusu, süs boyutu ve ağaç renkleri" width="600">
 
 - **Kar:** Ekrana kar yağar. Pencerelerin arkasında ya da önünde yağabilir, kapatılabilir.
 - **Telefondan hediye:** Uygulaması olmayanlar bir web sayfasından not bırakabilir.
