@@ -14,18 +14,18 @@ Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaş
 
 - **Hediye kutusu:** Notunu yaz, kutunun rengini seç, arkadaşının ağacının altına bırak. İstersen kutu yılbaşına kadar kilitli kalır.
 
-  <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: arkadaş, kutu rengi ve not seçimi, “Yılbaşında açılsın” işaretli" width="600">
+  <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: arkadaş, kutu rengi, not ve kardan adam fotoğrafı seçilmiş, “Yılbaşında açılsın” işaretli" width="600">
 
 - **Fotoğraf:** Kutunun içine bir fotoğraf koy, açılınca polaroid gibi çıksın.
 - **Düzenleme ve geri alma:** Bıraktığın hediyeyi **Gönderdiklerim** sekmesinden değiştir ya da geri al.
 - **Süs:** Arkadaşının ağacında bir yer seç; top, çan, fiyonk, baston, kurabiye, kalp, yıldız ya da kar tanesi as.
 - **Bildirim:** Hediye gelince ekranın sağ üstünde çan sesiyle haber verir. Ses kapatılabilir.
 
-  <img src="gorseller/ekran/hediye-ac.jpg" alt="Açılan hediye kutusundan konfetiler çıkıyor, altında Elif’in yeni yıl notu yazıyor" width="600">
+  <img src="gorseller/ekran/hediye-ac.jpg" alt="Açılan hediyeden polaroid gibi bir kardan adam fotoğrafı çıkmış, altında Elif’in yeni yıl notu yazıyor" width="600">
 
 - **Kendi ağacın:** Süsleri, ağacın ve şeridin rengini (simli renkler dahil), tepesini, ışık rengini ve parıltısını değiştir.
 
-  <img src="gorseller/ekran/susle.jpg" alt="Süsle sekmesi: süs çeşitleri, renk, boyut, tepe, şerit, ışık rengi ve parıltı seçenekleri" width="600">
+  <img src="gorseller/ekran/susle.jpg" alt="Süsle sekmesi: simli zümrüt ağaç ve altın şerit, yanda süs çeşitleri, süs boyutu ve ağaç renkleri" width="600">
 
 - **Kar:** Ekrana kar yağar. Pencerelerin arkasında ya da önünde yağabilir, kapatılabilir.
 - **Telefondan hediye:** Uygulaması olmayanlar bir web sayfasından not bırakabilir.
