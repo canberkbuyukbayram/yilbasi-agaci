@@ -3,7 +3,11 @@
 const crypto = require('crypto');
 const SUNUCU = process.env.AGAC_SUNUCU || 'https://ntfy.sh';
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const TUR = ['top', 'can', 'fiyonk', 'baston', 'kurabiye', 'kalp', 'yildiz', 'kar'];
+// Sonradan eklenen susler eski surumlerde taninmaz; onlar icin yaninda benzer bir eski sus de gonderilir.
+const YENI_SUS = { cizgili: 'top', damla: 'top', sarkit: 'kar', ev: 'kurabiye', geyik: 'kurabiye' };
+const TUR = ['top', 'can', 'fiyonk', 'baston', 'kurabiye', 'kalp', 'yildiz', 'kar', ...Object.keys(YENI_SUS)];
+const DOKU = ['parlak', 'sim', 'cam', 'mat'];
+const eskiyeUygun = h => h.tur === 'sus' && YENI_SUS[h.k] ? { ...h, k: YENI_SUS[h.k], k2: h.k } : h;
 
 const sha = s => crypto.createHash('sha256').update(s).digest();
 
@@ -76,8 +80,9 @@ function yorumla(kod, olay) {
     }
     const kim = isim(h.kim) || 'Gizli Noel Baba', not = temiz(h.not, 280), c = Math.round(sayi(h.c, 0, 7, 0));
     if (h.tur === 'sus') {
-      if (!TUR.includes(h.k)) return null;
-      return { ...taban, tur: 'sus', kim, not, c, k: h.k, r: sayi(h.r, 5, 13, 8.5), x: sayi(h.x, 20, 300, 160), y: sayi(h.y, 50, 372, 230) };
+      const k = TUR.includes(h.k2) ? h.k2 : h.k;
+      if (!TUR.includes(k)) return null;
+      return { ...taban, tur: 'sus', kim, not, c, k, d: DOKU.includes(h.d) ? h.d : 'parlak', r: sayi(h.r, 5, 13, 8.5), x: sayi(h.x, 20, 300, 160), y: sayi(h.y, 50, 372, 230) };
     }
     if (h.tur !== 'kutu') return null;
     return { ...taban, tur: 'kutu', kim, not, c: Math.min(5, c), kilit: h.yilbasi === true ? yilbasi(zaman) : null,
@@ -90,18 +95,18 @@ function yorumla(kod, olay) {
   return not ? { ...taban, tur: 'kutu', kim, not, c: parseInt(sha(olay.id).toString('hex').slice(0, 2), 16) % 6 } : null;
 }
 
-async function yolla(kod, govde, baslik) {
+async function yolla(kod, govde, baslik, nereye = kanal(kod)) {
   if (!kodOku(kod)) throw new Error('Bu ağaç kodu geçerli değil.');
   let y;
   try {
-    y = await fetch(`${SUNUCU}/${kanal(kod)}`, { method: baslik ? 'PUT' : 'POST', body: govde, headers: baslik, signal: AbortSignal.timeout(baslik ? 90000 : 15000) });
+    y = await fetch(`${SUNUCU}/${nereye}`, { method: baslik ? 'PUT' : 'POST', body: govde, headers: baslik, signal: AbortSignal.timeout(baslik ? 90000 : 15000) });
   } catch { throw new Error('Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.'); }
   if (y.status === 429) throw new Error('Çok hızlı ya da bugün çok fazla hediye bıraktın. Biraz bekleyip yeniden dene.');
   if (y.status === 413) throw new Error('Fotoğraf çok büyük ya da bugünkü fotoğraf hakkın doldu. Daha sonra yeniden dene.');
   if (!y.ok) throw new Error('Gönderilemedi (hata ' + y.status + '). Biraz sonra yeniden dene.');
   return y;
 }
-const gonder = (kod, h) => yolla(kod, kilitle(kod, h));
+const gonder = (kod, h) => yolla(kod, kilitle(kod, eskiyeUygun(h)));
 
 // Fotograf once sifreli dosya olarak yuklenir, adresi hediyenin icine yazilir. Sunucu dosyayi yaklasik 3 saat saklar.
 const FOTO_SINIR = 1.9e6;
@@ -125,6 +130,46 @@ async function fotoIndir(kod, url, fk) {
   let b;
   try { b = sifreCoz(kod, Buffer.concat(parca)); } catch { return null; }
   return jpegMi(b) && sha(b).toString('hex').slice(0, 32) === fk ? b : null;
+}
+
+// ---------- vitrin: arkadaslarin gorebildigi agac tarifi ----------
+// Yalnizca gorunus gider (renkler, suslerin yeri, kutu sayisi); isim, not ve fotograf gitmez. Ayri bir kanalda durur.
+// Her sus 4 bayt: 4 bit cesit, 3 renk, 2 doku, 9 x, 9 y, 5 boyut. TUR ve DOKU sirasi degismemeli, yenileri sona eklenmeli.
+const vitrinKanal = kod => 'agac-' + sha('vitrin:' + kodOku(kod)).toString('hex').slice(0, 32);
+const kisa = s => /^[a-z]{1,14}$/.test(s) ? s : '';
+function vitrinPaket(v) {
+  const l = v.items.filter(o => TUR.includes(o.k)).slice(-400), b = Buffer.alloc(l.length * 4);
+  l.forEach((o, i) => b.writeUInt32BE(((TUR.indexOf(o.k) << 28) | (sayi(o.c, 0, 7, 0) << 25) | (Math.max(0, DOKU.indexOf(o.d)) << 23)
+    | (Math.round(sayi(o.x, 0, 320, 160)) << 14) | (Math.round(sayi(o.y, 0, 440, 230)) << 5) | Math.round((sayi(o.r, 5, 13, 8.5) - 5) * 2)) >>> 0, i * 4));
+  return { tur: 'vitrin', a: [v.tree, v.gar, v.lights, v.top, v.glow].map(kisa), m: v.mod, s: b.toString('base64'), k: v.kutu.slice(0, 8), n: v.kutuSayi };
+}
+function vitrinAc(h) {
+  if (!h || h.tur !== 'vitrin') return null;
+  if (h.kapali === true) return { kapali: true };
+  if (!Array.isArray(h.a) || typeof h.s !== 'string') return null;
+  const b = Buffer.from(h.s, 'base64'), items = [];
+  for (let i = 0; i + 4 <= b.length && i < 1600; i += 4) {
+    const n = b.readUInt32BE(i), k = TUR[n >>> 28];
+    if (k) items.push({ k, c: (n >>> 25) & 7, d: DOKU[(n >>> 23) & 3], x: (n >>> 14) & 511, y: (n >>> 5) & 511, r: Math.min(13, 5 + (n & 31) / 2) });
+  }
+  const [tree, gar, lights, top, glow] = h.a.map(kisa);
+  return { dekor: { items, tree, gar, lights, top, glow }, mod: Math.round(sayi(h.m, 0, 3, 0)), kutu: (Array.isArray(h.k) ? h.k : []).slice(0, 8).map(c => Math.round(sayi(c, 0, 5, 0))) };
+}
+const vitrinYolla = (kod, nesne) => yolla(kod, kilitle(kod, nesne), undefined, vitrinKanal(kod));
+// Son 12 saatte birakilan en yeni tarifi okur; yoksa null.
+async function vitrinOku(kod) {
+  const y = await fetch(`${SUNUCU}/${vitrinKanal(kod)}/json?poll=1&since=all`, { signal: AbortSignal.timeout(15000) });
+  if (!y.ok) throw new Error('HTTP ' + y.status);
+  let son = null;
+  for (const s of (await y.text()).slice(-2e6).split('\n')) {
+    try {
+      const o = JSON.parse(s);
+      if (o.event !== 'message' || !o.message.startsWith('A1.')) continue;
+      const v = vitrinAc(coz(kod, o.message));
+      if (v && (!son || o.time * 1000 >= son.zaman)) son = { ...v, zaman: o.time * 1000 };
+    } catch { /* bozuk satir atlanir */ }
+  }
+  return son;
 }
 
 // Kanali surekli dinler; kopunca bekleyip yeniden baglanir. Donen fonksiyonla durdurulur.
@@ -161,4 +206,4 @@ function dinle(kod, nereden, geldi, durum) {
   return () => { bitti = true; kes?.abort(); };
 }
 
-module.exports = { SUNUCU, yeniKod, kodOku, kanal, kilitle, coz, yorumla, yilbasi, gonder, fotoYukle, fotoIndir, jpegMi, kanit, ADIM, zincir, anahtarUyar, rastgele, dinle, isim, temiz };
+module.exports = { SUNUCU, yeniKod, kodOku, kanal, kilitle, coz, yorumla, yilbasi, gonder, fotoYukle, fotoIndir, jpegMi, kanit, ADIM, zincir, anahtarUyar, rastgele, vitrinPaket, vitrinAc, vitrinYolla, vitrinOku, dinle, isim, temiz };

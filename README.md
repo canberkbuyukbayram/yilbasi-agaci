@@ -18,11 +18,15 @@ Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaş
 
 - **Fotoğraf:** Kutunun içine bir fotoğraf koy, açılınca polaroid gibi çıksın.
 - **Düzenleme ve geri alma:** Bıraktığın hediyeyi **Gönderdiklerim** sekmesinden değiştir ya da geri al.
-- **Süs:** Arkadaşının ağacında bir yer seç; top, çan, fiyonk, baston, kurabiye, kalp, yıldız ya da kar tanesi as.
+- **Süs:** Arkadaşının ağacında bir yer seç; top, damla, buz sarkıtı, çan, fiyonk, baston, kurabiye, geyik, minik ev ve dahasından birini as. Parlak, simli, cam ya da mat olabilir.
 - **Bildirim:** Hediye gelince ekranın sağ üstünde çan sesiyle haber verir. Ses kapatılabilir.
 
   <img src="gorseller/ekran/hediye-ac.jpg" alt="Açılan hediyeden polaroid gibi bir kardan adam fotoğrafı çıkmış, altında Elif’in yeni yıl notu yazıyor" width="600">
 
+- **Noel Baba:** Hediyeleri kızağıyla getirir, ağacın üstünden paraşütle bırakır. Açık pencerelerin önünden geçer; **Ağacım** sekmesinden ya da menüden kapatılabilir.
+- **Tren:** Ağacın etrafında döner, karda iz bırakır, gelen hediyeleri vagonunda taşır. Kapatılabilir.
+- **Yeni sürüm haberi:** Yeni sürüm çıkınca bildirim gelir. Bunun için uygulama 6 saatte bir GitHub'a bakar.
+- **Arkadaşının ağacı:** Hediye ya da süs bırakırken arkadaşının ağacını görürsün, süsü boş bir yere asarsın.
 - **Kendi ağacın:** Süsleri, ağacın ve şeridin rengini (simli renkler dahil), tepesini, ışık rengini ve parıltısını değiştir.
 
   <img src="gorseller/ekran/susle.jpg" alt="Süsle sekmesi: simli zümrüt ağaç ve altın şerit, yanda süs çeşitleri, süs boyutu ve ağaç renkleri" width="600">
@@ -105,6 +109,7 @@ Hediyeler herkese açık bir mesaj servisi olan [ntfy.sh](https://ntfy.sh) üzer
 - **Mesajlar sunucuda varsayılan olarak 12 saat saklanır.** Bilgisayarın bundan uzun süre kapalı ya da çevrimdışı kalırsa arada gelen hediyeler sana ulaşmayabilir.
 - **Uygulamadan gönderilenler, fotoğraflar dahil, şifrelidir** (AES-256-GCM). **Telefondan yazılanlar şifresizdir**; sunucu ve sayfa bağlantısını bilen herkes okuyabilir.
 - **Ağaç kodunu bilen herkes ağacına hediye bırakabilir ve gelen notları okuyabilir.** Kodunu yalnızca güvendiğin kişilere gönder, herkese açık bir yerde paylaşma.
+- **Kodunu bilenler ağacının görünüşünü de görür:** renkler, süsler ve altındaki açılmamış kutular. Notlar, fotoğraflar ve kimin bıraktığı bu görünüşte yer almaz. **Ağacım** sekmesindeki **Arkadaşlarım ağacımı görebilsin** ayarıyla kapatabilirsin.
 - Gönderen ismi doğrulanmaz. Kodunu ya da telefon bağlantını bilen biri istediği ismi yazabilir.
 
 Şifre, özel bilgi ya da başkasının görmesini istemediğin bir şey yazma.
@@ -125,7 +130,7 @@ npx electron@45.8.2 src
 | `src/hediye.js` | Ağaç kodu, şifreleme, ntfy.sh bağlantısı |
 | `src/agac.js` | Ağacın ve süslerin çizimi |
 | `src/panel.html` | Hediye bırakma, gelenler, süsleme ve ayarlar |
-| `src/kart.html`, `src/bildirim.html`, `src/kar.html` | Hediye kartı, bildirim, kar |
+| `src/kart.html`, `src/bildirim.html`, `src/kar.html`, `src/noel.html` | Hediye kartı, bildirim, kar, Noel Baba |
 
 ## Paketleme
 

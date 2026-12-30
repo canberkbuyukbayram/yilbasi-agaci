@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, nativeImage, ipcMain, screen, clipboard, powerMonitor, dialog } = require('electron');
+const { app, BrowserWindow, Tray, Menu, nativeImage, ipcMain, screen, clipboard, powerMonitor, dialog, shell, systemPreferences } = require('electron');
 const { execFile } = require('child_process');
 const path = require('path'), fs = require('fs');
 const H = require('./hediye');
@@ -13,7 +13,14 @@ const dosya = () => path.join(app.getPath('userData'), 'durum.json');
 let d;
 function yukle() {
   try { d = JSON.parse(fs.readFileSync(dosya(), 'utf8')); } catch { d = {}; }
-  d = { isim: '', arkadas: [], dekor: null, gelen: [], giden: [], kaldirilan: [], gorulen: [], son: 0, boyut: 1, konum: null, mod: 0, kar: true, karOnde: false, ses: true, ...d };
+  d = { isim: '', arkadas: [], dekor: null, gelen: [], giden: [], kaldirilan: [], gorulen: [], son: 0, boyut: 1, konum: null, mod: 0, kar: true, karOnde: false, ses: true, noel: true, tren: true, vitrin: true, vitrinler: {}, ...d };
+  // 1.1.0'da pencere tren yolu icin 360x480 oldu; agac ekranda ayni yerde kalsin. Yeni alan alta eklendi:
+  // yalnizca ekranin altindan tasarsa, tasan kadar (en cok eklenen 40) yukari alinir.
+  if (d.konum && d.yerlesim !== 2) {
+    const x = Math.round(d.konum[0] - 20 * d.boyut), y = d.konum[1], o = olcu(), e = screen.getDisplayMatching({ x, y, ...o }).workArea;
+    d.konum = [x, Math.round(y - Math.min(40 * d.boyut, Math.max(0, y + o.height - e.y - e.height)))];
+  }
+  d.yerlesim = 2;
   if (!H.kodOku(d.kod)) d.kod = H.yeniKod();
 }
 function kaydet() {
@@ -43,7 +50,7 @@ const saydam = { frame: false, transparent: true, backgroundColor: '#00000000', 
 const masaustu = MAC ? { type: 'desktop' } : { focusable: false };
 function altaAl(w) { if (MAC) w.setAlwaysOnTop(true, 'normal', -1); }
 
-const olcu = () => ({ width: Math.round(320 * d.boyut), height: Math.round(440 * d.boyut) });
+const olcu = () => ({ width: Math.round(360 * d.boyut), height: Math.round(480 * d.boyut) });
 function agacAc() {
   const a = screen.getPrimaryDisplay().workArea, o = olcu();
   let k = d.konum && { x: d.konum[0], y: d.konum[1] };
@@ -84,25 +91,37 @@ function kartAc(id) {
   w.on('closed', () => kartlar.delete(id));
 }
 const yolla = (w, ad, v) => { if (w && !w.isDestroyed()) w.webContents.send('olay', ad, v); };
-function herkese() { const v = gorunum(); [agac, panel, ...kartlar.values()].forEach(w => yolla(w, 'durum', v)); menuKur(); }
-const gorunum = () => ({ isim: d.isim, kod: d.kod, telefon: `${H.SUNUCU}/${H.kanal(d.kod)}`, arkadas: d.arkadas, dekor: d.dekor, gelen: d.gelen.map(({ fotoUrl, kanit, ...g }) => g), giden: d.giden.map(({ anahtar, tohum, fotoUrl, ...g }) => g), surum: app.getVersion(), mod: d.mod, kar: d.kar, karOnde: d.karOnde, ses: d.ses, bagli, acilista: app.isPackaged && app.getLoginItemSettings().openAtLogin, simdi: Date.now() });
+function herkese() { vitrinDegisti(); const v = gorunum(); [agac, panel, ...kartlar.values()].forEach(w => yolla(w, 'durum', v)); menuKur(); }
+const gorunum = () => ({ isim: d.isim, kod: d.kod, telefon: `${H.SUNUCU}/${H.kanal(d.kod)}`, arkadas: d.arkadas, dekor: d.dekor, gelen: d.gelen.map(({ fotoUrl, kanit, ...g }) => g), giden: d.giden.map(({ anahtar, tohum, fotoUrl, ...g }) => g), surum: app.getVersion(), mod: d.mod, kar: d.kar, karOnde: d.karOnde, ses: d.ses, noel: d.noel, tren: d.tren, vitrin: d.vitrin, yolda: [...yolda], yeniSurum, bagli, acilista: app.isPackaged && app.getLoginItemSettings().openAtLogin, simdi: Date.now() });
 
 // ---------- yandan bildirim ----------
 let sira = [], toplu = null, gosteriliyor = false;
-function haberVer(g) { sira.push(g); clearTimeout(toplu); toplu = setTimeout(bildir, 700); }
+const yolda = new Set(); // Noel Baba'nin getirmekte oldugu, agacin altinda henuz gorunmeyen kutular
+const sakin = () => { try { return systemPreferences.getAnimationSettings().prefersReducedMotion; } catch { return false; } };
+const kutuMu = g => g.tur === 'kutu' && !g.hazir && !g.guncel;
+function kimden(l) {
+  const k = [...new Set(l.map(g => g.kim))];
+  return k.length === 1 ? `${k[0]} sana ${l.length} hediye bıraktı!` : `${k.length === 2 ? k.join(' ve ') : k[0] + ' ve başkaları'} sana hediye bıraktı!`;
+}
+function haberVer(g) { sira.push(g); if (kutuMu(g) && d.noel && !sakin()) yolda.add(g.id); clearTimeout(toplu); toplu = setTimeout(bildir, 700); }
 function bildir() {
   if (gosteriliyor || !sira.length) return;
   gosteriliyor = true;
   // "Acilmaya hazir" haberi tek basina gosterilir; gonderen ismi olmadigi icin toplu habere karismaz.
-  const h = sira.findIndex(g => g.hazir || g.guncel);
-  const l = h >= 0 ? sira.splice(h, 1) : sira.splice(0, sira.length > 3 ? sira.length : 1), g = l[l.length - 1];
+  const h = sira.findIndex(g => g.hazir || g.guncel || g.surum);
+  const l = h >= 0 ? sira.splice(h, 1) : sira.splice(0, sira.length > (d.noel ? 1 : 3) ? sira.length : 1), g = l[l.length - 1];
   const v = l.length > 1
-    ? { baslik: `${g.kim} ve başkaları sana hediye bıraktı!`, alt: `Ağacında ${l.length} yeni hediye var`, tur: 'kutu', c: g.c, sekme: 'gelen' }
+    ? { baslik: kimden(l), alt: `Ağacında ${l.length} yeni hediye var`, tur: 'kutu', c: g.c, sekme: 'gelen' }
+    : g.surum ? { baslik: 'Yeni sürüm var!', alt: `${g.surum} sürümünü indirmek için tıkla`, tur: 'kutu', c: 1, surum: true }
     : g.hazir ? { baslik: 'Mutlu yıllar!', alt: `${g.hazir} yılbaşı hediyen açılmaya hazır`, tur: 'kutu', c: 0, sekme: 'gelen' }
     : g.guncel ? { baslik: `${g.kim} hediyesine fotoğraf ekledi!`, alt: 'Görmek için tıkla', tur: 'kutu', c: g.c, id: g.id }
-    : g.tur === 'sus' ? { baslik: `${g.kim} ağacına süs astı!`, alt: g.not || 'Görmek için tıkla', tur: 'sus', k: g.k, c: g.c, id: g.id }
+    : g.tur === 'sus' ? { baslik: `${g.kim} ağacına süs astı!`, alt: g.not || 'Görmek için tıkla', tur: 'sus', k: g.k, d: g.d, c: g.c, id: g.id }
     : { baslik: `${g.kim} sana hediye bıraktı!`, alt: g.kilit ? 'Yılbaşında açılacak' : 'Açmak için tıkla', tur: 'kutu', c: g.c, id: g.id };
   v.ses = d.ses;
+  const kutular = l.filter(g => yolda.has(g.id) && d.gelen.some(x => x.id === g.id));
+  if (kutular.length) setTimeout(() => bildirimAc(v), noelGel(kutular)); else bildirimAc(v);
+}
+function bildirimAc(v) {
   const a = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
   bildirim = pencere('bildirim.html', { ...saydam, width: 380, height: 120, x: a.x + a.width - 380, y: a.y + 10, alwaysOnTop: true, focusable: false }, { v: JSON.stringify(v) });
   bildirim.setAlwaysOnTop(true, 'screen-saver');
@@ -111,6 +130,67 @@ function bildir() {
   const zaman = setTimeout(() => { if (!w.isDestroyed()) w.close(); }, 9500);
   w.on('closed', () => { clearTimeout(zaman); gosteriliyor = false; setTimeout(bildir, 250); });
 }
+
+// Noel Baba kizagiyla ekrandan gecer, kutulari agacin ustunden birakir. Donen sure (ms) sonunda ilk kutu iner.
+function noelGel(l) {
+  const e = screen.getDisplayMatching(agac.getBounds()), b = agac.getBounds(), bas = Date.now() + 700;
+  const secili = l.slice(-3), acilmamis = d.gelen.filter(g => g.tur === 'kutu' && !g.acildi).reverse();
+  const inis = secili.map((_, i) => bas + 4300 + i * 320), bit = inis[inis.length - 1] + (d.tren ? 7600 : 0);
+  const plan = { renk: secili.map(g => g.c), yuva: secili.map(g => Math.min(7, Math.max(0, acilmamis.indexOf(g)))), in: inis, bit };
+  const w = pencere('noel.html', { ...saydam, ...e.bounds, focusable: false, alwaysOnTop: true, enableLargerThanScreen: true }, { v: JSON.stringify({ ...plan, bas, tren: d.tren, ses: d.ses, olcek: d.boyut, agac: { x: b.x - e.bounds.x, y: b.y - e.bounds.y, w: b.width, h: b.height } }) });
+  w.setIgnoreMouseEvents(true);
+  w.setAlwaysOnTop(true, 'screen-saver');
+  w.once('ready-to-show', () => { w.setBounds(e.bounds); w.showInactive(); });
+  setTimeout(() => { if (!w.isDestroyed()) w.destroy(); }, 10500);
+  if (d.tren) yolla(agac, 'teslim', plan);
+  setTimeout(() => { l.forEach(g => yolda.delete(g.id)); herkese(); }, bit + (d.tren ? 650 : 0) - Date.now());
+  return inis[0] - Date.now();
+}
+
+// ---------- vitrin ----------
+// Agacin gorunusu degisince (biraz bekleyip) ve sunucudan silinmeden once yeniden birakilir.
+let vz, vitrinIz = null, vitrinZaman = 0;
+function vitrinNesne() {
+  if (!d.vitrin) return { tur: 'vitrin', kapali: true };
+  if (!d.dekor) return null; // ilk acilis: panel hazir suslemeyi kaydedene kadar bekle
+  const kutu = d.gelen.filter(g => g.tur === 'kutu' && !g.acildi).reverse();
+  return H.vitrinPaket({ ...d.dekor, items: [...d.dekor.items, ...d.gelen.filter(g => g.tur === 'sus').slice(-40)], mod: d.mod, kutu: kutu.map(g => g.c), kutuSayi: kutu.length });
+}
+function vitrinDegisti(bekle = 15000) {
+  const n = vitrinNesne(), iz = n && JSON.stringify(n);
+  if (!iz || (iz === vitrinIz && Date.now() - vitrinZaman < 5 * 3600e3)) return clearTimeout(vz);
+  clearTimeout(vz);
+  vz = setTimeout(async () => {
+    const n = vitrinNesne(), iz = JSON.stringify(n);
+    // Kapaliyken tekrar tekrar "kapali" demeye gerek yok.
+    if (n.kapali && d.vitrinKapandi && Date.now() - d.vitrinKapandi > 13 * 3600e3) { vitrinIz = iz; vitrinZaman = Date.now(); return; }
+    try { await H.vitrinYolla(d.kod, n); vitrinIz = iz; vitrinZaman = Date.now(); } catch { vitrinDegisti(300000); }
+  }, Math.max(bekle, 60000 - (Date.now() - vitrinZaman)));
+}
+const vitrinBakis = new Map();
+async function vitrinGetir({ kod, taze }) {
+  if (!d.arkadas.some(a => a.kod === kod) && !d.giden.some(g => g.kod === kod)) return null;
+  if (taze && Date.now() - (vitrinBakis.get(kod) || 0) > 15000) {
+    vitrinBakis.set(kod, Date.now());
+    try { const v = await H.vitrinOku(kod); if (v) { d.vitrinler[kod] = v; kaydet(); } } catch { vitrinBakis.delete(kod); }
+  }
+  return d.vitrinler[kod] || null;
+}
+
+// ---------- yeni surum ----------
+const DEPO = 'canberkbuyukbayram/yilbasi-agaci';
+let yeniSurum = null;
+const yeniMi = (a, b) => { const p = s => s.split('.').map(Number), x = p(a), y = p(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+async function surumBak() {
+  try {
+    const y = await fetch(process.env.AGAC_SURUM || `https://api.github.com/repos/${DEPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(15000) });
+    const m = y.ok && /^v?(\d+\.\d+\.\d+)$/.exec((await y.json()).tag_name);
+    if (!m || !yeniMi(m[1], app.getVersion())) return;
+    yeniSurum = m[1]; herkese();
+    if (d.haberSurum !== m[1]) { d.haberSurum = m[1]; kaydet(); haberVer({ surum: m[1] }); }
+  } catch { /* internet yoksa sonraki bakista */ }
+}
+const indirSayfasi = () => shell.openExternal(`https://github.com/${DEPO}/releases/latest`);
 
 // ---------- hediye alma ----------
 function dinlemeyeBasla() {
@@ -192,7 +272,7 @@ function degisiklikAnahtari(g) {
 }
 function hediyeKur(h) {
   const o = { tur: h.tur === 'sus' ? 'sus' : 'kutu', c: h.c, not: H.temiz(h.not, 280) };
-  return o.tur === 'sus' ? { ...o, k: h.k, x: h.x, y: h.y, r: h.r } : { ...o, yilbasi: !!h.yilbasi };
+  return o.tur === 'sus' ? { ...o, k: h.k, d: h.d, x: h.x, y: h.y, r: h.r } : { ...o, yilbasi: !!h.yilbasi };
 }
 function fotoOkunur(v) {
   const b = Buffer.from(v);
@@ -211,6 +291,7 @@ const istek = {
   kart: id => { kartAc(id); return false; },
   acildi: id => { const g = d.gelen.find(g => g.id === id); if (g && !g.kilit) g.acildi = true; },
   kaldir: id => { const g = d.gelen.find(g => g.id === id); if (!g) return; gelenSil(g); if (g.hid) d.kaldirilan = [...d.kaldirilan.slice(-300), g.hid]; },
+  vitrinBak: async v => ({ vitrin: await vitrinGetir(v) }),
   // Kilitli hediyenin fotografi yilbasina kadar verilmez.
   foto: ({ id, hid }) => {
     const g = id ? d.gelen.find(g => g.id === id && g.foto === 'hazir' && !g.kilit) : d.giden.find(g => g.hid === hid && g.foto);
@@ -228,7 +309,14 @@ const istek = {
   kopyala: v => { clipboard.writeText(String(v)); return false; },
   ayar: ([ad, v]) => {
     if (ad === 'acilista') { if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!v }); return; }
-    if (['kar', 'karOnde', 'ses'].includes(ad)) { d[ad] = !!v; if (ad !== 'ses') karKur(); }
+    if (['kar', 'karOnde', 'ses', 'noel', 'tren', 'vitrin'].includes(ad)) { d[ad] = !!v; if (ad === 'vitrin') d.vitrinKapandi = v ? null : Date.now(); if (ad.startsWith('kar')) karKur(); }
+  },
+  indir: () => { indirSayfasi(); return false; },
+  noelDene: () => {
+    if (gosteriliyor) throw new Error('Noel Baba zaten yolda, birazdan yeniden dene.');
+    gosteriliyor = true; noelGel([{ id: 'deneme', c: Math.floor(Math.random() * 6) }]);
+    setTimeout(() => { gosteriliyor = false; bildir(); }, 14000);
+    return false;
   },
   arkadasEkle: ({ isim, kod }) => {
     const k = H.kodOku(kod), i = H.isim(isim);
@@ -237,7 +325,7 @@ const istek = {
     if (k === d.kod) throw new Error('Bu senin kendi kodun. Arkadaşının kodunu yapıştır.');
     d.arkadas = [...d.arkadas.filter(a => a.kod !== k), { isim: i, kod: k }];
   },
-  arkadasSil: kod => { d.arkadas = d.arkadas.filter(a => a.kod !== kod); },
+  arkadasSil: kod => { d.arkadas = d.arkadas.filter(a => a.kod !== kod); delete d.vitrinler[kod]; },
   gonder: async ({ kod, hediye, foto }) => {
     if (!d.isim) throw new Error('Önce ismini yaz, arkadaşın hediyenin kimden geldiğini görsün.');
     const h = hediyeKur(hediye), hid = H.rastgele(), tohum = H.rastgele(), f = foto && fotoOkunur(foto);
@@ -275,7 +363,7 @@ const istek = {
 };
 ipcMain.handle('iste', async (_e, ad, v) => {
   if (!Object.hasOwn(istek, ad)) return { hata: 'Bilinmeyen istek' };
-  try { const s = await istek[ad](v); const oku = ad === 'durum' || ad === 'foto'; if (!oku && s !== false) { kaydet(); herkese(); } return { sonuc: oku ? s : true }; }
+  try { const s = await istek[ad](v); const oku = ['durum', 'foto', 'vitrinBak'].includes(ad); if (!oku && s !== false) { kaydet(); herkese(); } return { sonuc: oku ? s : true }; }
   catch (e) { return { hata: e.message }; }
 });
 
@@ -304,7 +392,9 @@ function menuKur() {
     { label: 'Işık modunu değiştir', click: () => { d.mod = (d.mod + 1) % 4; kaydet(); herkese(); } },
     { label: 'Ağaç boyutu', submenu: [['Küçük', 0.6], ['Normal', 1], ['Büyük', 1.5], ['Kocaman', 2.2]].map(([l, v]) => ({ label: l, click: () => boyutla(v) })) },
     ac('kar', 'Kar yağsın'), ac('karOnde', 'Kar pencerelerin önünde yağsın'),
+    ac('tren', 'Tren dönsün'), ac('noel', 'Hediyeleri Noel Baba getirsin'),
     { type: 'separator' },
+    ...(yeniSurum ? [{ label: `Yeni sürümü indir (${yeniSurum})…`, click: indirSayfasi }] : []),
     { label: 'Çıkış', click: () => app.quit() },
   ]));
 }
@@ -332,6 +422,8 @@ app.whenReady().then(async () => {
   yukle(); await eskiSurum(); kaydet();
   agacAc(); karKur(); tepsiKur(); dinlemeyeBasla(); kilitBak(); d.gelen.forEach(g => fotoAl(g));
   setInterval(kilitBak, 15000);
+  vitrinDegisti(5000); setInterval(vitrinDegisti, 20 * 60e3);
+  setTimeout(surumBak, 20000); setInterval(surumBak, 6 * 3600e3);
   powerMonitor.on('resume', dinlemeyeBasla);
   let ez; for (const o of ['display-added', 'display-removed', 'display-metrics-changed']) screen.on(o, () => { clearTimeout(ez); ez = setTimeout(karKur, 800); });
   if (!d.isim) panelAc('agacim');

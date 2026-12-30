@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="c"></canvas><script src="agac.js"></script><script>
 const c=document.getElementById('c');let A;
-function uygula(v){A.yukle(v.dekor||{});A.modAyar(v.mod);A.gelenler(v.gelen.filter(g=>g.tur=='sus').slice(-40));A.hediyeler(v.gelen.filter(g=>g.tur=='kutu'&&!g.acildi).reverse())}
-api.iste('durum').then(({sonuc:v})=>{A=makeTree(c,{st:v.dekor,mod:v.mod});uygula(v);api.dinle('durum',uygula)});
+function uygula(v){A.yukle(v.dekor||{});A.modAyar(v.mod);A.trenAyar(v.tren);A.gelenler(v.gelen.filter(g=>g.tur=='sus').slice(-40));A.hediyeler(v.gelen.filter(g=>g.tur=='kutu'&&!g.acildi&&!v.yolda.includes(g.id)).reverse())}
+api.iste('durum').then(({sonuc:v})=>{A=makeTree(c,{st:v.dekor,mod:v.mod,tren:v.tren});api.dinle('teslim',p=>A.teslimAl(p));uygula(v);if(!v.dekor)api.iste('dekor',A.hazir());api.dinle('durum',uygula)});
 let b=null;
 c.onpointerdown=e=>{if(e.button)return;b={x:e.screenX,y:e.screenY,m:false};c.setPointerCapture(e.pointerId);api.iste('tut')};
 c.onpointermove=e=>{if(b){if(Math.hypot(e.screenX-b.x,e.screenY-b.y)>4)b.m=true;if(b.m)api.iste('tasi');return}
