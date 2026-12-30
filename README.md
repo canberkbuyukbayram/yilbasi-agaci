@@ -1,4 +1,4 @@
-![Yılbaşı Ağacı kapak görseli: karlı bir gecede ışıklı yılbaşı ağacı ve "Arkadaşının ağacına hediye bırak" yazısı](gorseller/tanitim/github-kapak.jpg)
+![Yılbaşı Ağacı kapak görseli: karlı bir gecede ışıklı yılbaşı ağacı, üstünde kızağıyla Noel Baba ve "Arkadaşının ağacına hediye bırak" yazısı](gorseller/tanitim/github-kapak.jpg)
 
 # Yılbaşı Ağacı 🎄
 
@@ -10,18 +10,18 @@ Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaş
 
 ## Özellikler
 
-<img src="gorseller/ekran/masaustu.jpg" alt="Masaüstünün sağ altında etrafında tren dönen ışıklı yılbaşı ağacı, üstünde kızağından paraşütle hediye bırakan Noel Baba ve sağ üstte “Elif sana hediye bıraktı!” bildirimi" width="800">
+<img src="gorseller/ekran/masaustu.jpg" alt="Masaüstünün sağ altında etrafında tren dönen ışıklı yılbaşı ağacı, üstünde kızağından paraşütle hediye bırakan Noel Baba ve sağ üstte “Canberk sana hediye bıraktı!” bildirimi" width="800">
 
 - **Hediye kutusu:** Notunu yaz, kutunun rengini seç, arkadaşının ağacının altına bırak. İstersen kutu yılbaşına kadar kilitli kalır.
 
-  <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: solda Elif’in ağacı, sağda arkadaş, kutu rengi, not ve kardan adam fotoğrafı seçilmiş, “Yılbaşında açılsın” işaretli" width="600">
+  <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: solda Canberk’in ağacı, sağda arkadaş, kutu rengi, not ve kardan adam fotoğrafı seçilmiş, “Yılbaşında açılsın” işaretli" width="600">
 
 - **Fotoğraf:** Kutunun içine bir fotoğraf koy, açılınca polaroid gibi çıksın.
 - **Düzenleme ve geri alma:** Bıraktığın hediyeyi **Gönderdiklerim** sekmesinden değiştir ya da geri al.
 - **Süs:** Arkadaşının ağacında bir yer seç; top, damla, buz sarkıtı, çan, fiyonk, baston, kurabiye, geyik, minik ev ve dahasından birini as. Parlak, simli, cam ya da mat olabilir.
 - **Bildirim:** Hediye gelince ekranın sağ üstünde çan sesiyle haber verir. Ses kapatılabilir.
 
-  <img src="gorseller/ekran/hediye-ac.jpg" alt="Açılan hediyeden polaroid gibi bir kardan adam fotoğrafı çıkmış, altında Elif’in yeni yıl notu yazıyor" width="600">
+  <img src="gorseller/ekran/hediye-ac.jpg" alt="Açılan hediyeden polaroid gibi bir kardan adam fotoğrafı çıkmış, altında Canberk’in yeni yıl notu yazıyor" width="600">
 
 - **Noel Baba:** Hediyeleri kızağıyla getirir, ağacın üstünden paraşütle bırakır. Açık pencerelerin önünden geçer; **Ağacım** sekmesinden ya da menüden kapatılabilir.
 - **Tren:** Ağacın etrafında döner, karda iz bırakır, gelen hediyeleri vagonunda taşır. Kapatılabilir.
