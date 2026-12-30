@@ -16,12 +16,14 @@ Masaüstünde duran, ışıkları yanıp sönen bir yılbaşı ağacı. Arkadaş
 
   <img src="gorseller/ekran/hediye-birak.jpg" alt="Hediye bırak sekmesi: arkadaş, kutu rengi ve not seçimi, “Yılbaşında açılsın” işaretli" width="600">
 
+- **Fotoğraf:** Kutunun içine bir fotoğraf koy, açılınca polaroid gibi çıksın.
+- **Düzenleme ve geri alma:** Bıraktığın hediyeyi **Gönderdiklerim** sekmesinden değiştir ya da geri al.
 - **Süs:** Arkadaşının ağacında bir yer seç; top, çan, fiyonk, baston, kurabiye, kalp, yıldız ya da kar tanesi as.
 - **Bildirim:** Hediye gelince ekranın sağ üstünde çan sesiyle haber verir. Ses kapatılabilir.
 
   <img src="gorseller/ekran/hediye-ac.jpg" alt="Açılan hediye kutusundan konfetiler çıkıyor, altında Elif’in yeni yıl notu yazıyor" width="600">
 
-- **Kendi ağacın:** Süsleri, ağacın rengini, tepesini, şeridini, ışık rengini ve parıltısını değiştir.
+- **Kendi ağacın:** Süsleri, ağacın ve şeridin rengini (simli renkler dahil), tepesini, ışık rengini ve parıltısını değiştir.
 
   <img src="gorseller/ekran/susle.jpg" alt="Süsle sekmesi: süs çeşitleri, renk, boyut, tepe, şerit, ışık rengi ve parıltı seçenekleri" width="600">
 
@@ -80,6 +82,12 @@ Her ağacın `AGAC-` ile başlayan bir kodu vardır.
 
 Kod tek yönlüdür: arkadaşının kodunu eklemen senin ona hediye bırakmanı sağlar. Onun da sana bırakabilmesi için senin kodunu eklemesi gerekir.
 
+### Düzenleme, geri alma ve fotoğraf
+
+- **Gönderdiklerim** sekmesinde bıraktığın hediyeleri düzenleyebilir ya da geri alabilirsin. Arkadaşın okuduysa okuduğu not geri alınmış olmaz.
+- Bunun için iki tarafta da 1.0.1 veya üstü olmalı. 1.0.0 ile bırakılanlar ve telefondan yazılanlar düzenlenemez.
+- Fotoğraf sunucuda yaklaşık 3 saat durur. Arkadaşının bilgisayarı bu sürede açılmazsa not gider, fotoğraf gitmez. O zaman **Fotoğrafı yeniden gönder**'e bas.
+
 ### Telefondan hediye bırakma
 
 Uygulaması olmayan biri sana şöyle hediye bırakabilir:
@@ -95,7 +103,7 @@ Telefondan yalnızca hediye kutusu bırakılabilir, süs asılamaz.
 Hediyeler herkese açık bir mesaj servisi olan [ntfy.sh](https://ntfy.sh) üzerinden gider. Bilmen gerekenler:
 
 - **Mesajlar sunucuda varsayılan olarak 12 saat saklanır.** Bilgisayarın bundan uzun süre kapalı ya da çevrimdışı kalırsa arada gelen hediyeler sana ulaşmayabilir.
-- **Uygulamadan gönderilenler şifrelidir** (AES-256-GCM). **Telefondan yazılanlar şifresizdir**; sunucu ve sayfa bağlantısını bilen herkes okuyabilir.
+- **Uygulamadan gönderilenler, fotoğraflar dahil, şifrelidir** (AES-256-GCM). **Telefondan yazılanlar şifresizdir**; sunucu ve sayfa bağlantısını bilen herkes okuyabilir.
 - **Ağaç kodunu bilen herkes ağacına hediye bırakabilir ve gelen notları okuyabilir.** Kodunu yalnızca güvendiğin kişilere gönder, herkese açık bir yerde paylaşma.
 - Gönderen ismi doğrulanmaz. Kodunu ya da telefon bağlantını bilen biri istediği ismi yazabilir.
 
